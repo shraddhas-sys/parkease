@@ -1,15 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:parkease/pages/splashscreen_page.dart';
-
+import 'package:parkease/theme/theme_data.dart';
 
 class MyApp extends StatelessWidget {
-  const new({super.key});
+  const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: SplashscreenPage(),
+      theme: getApplicationTheme(),
+      home: const SplashscreenPage(),
     );
   }
 }
