@@ -74,6 +74,7 @@ class _SplashScreenPageState extends State<SplashscreenPage>{
                 'Park smarter, not harder',
                 textAlign: TextAlign.center,
                 style: TextStyle(
+                  fontFamily: 'Inter',
                   fontSize: 15,
                   color: Colors.white70,
                 ),
@@ -86,14 +87,3 @@ class _SplashScreenPageState extends State<SplashscreenPage>{
     );
   }
 }
-
-
-          
-          
-
-        
-
-      
-
-
-       
