@@ -45,6 +45,7 @@ class OnboardingWelcomePage extends StatelessWidget {
                   'Welcome',
                   textAlign: TextAlign.center,
                   style: TextStyle(
+                    fontFamily: 'Inter',
                     fontSize:28,
                     fontWeight: FontWeight.bold,
                     color: Colors.white,
@@ -60,6 +61,7 @@ class OnboardingWelcomePage extends StatelessWidget {
                     '"Find your next spot, park with ease.\nWhere smart tech meets daily convenience."',
                     textAlign: TextAlign.center,
                     style: TextStyle(
+                      fontFamily: 'Inter',
                       fontSize: 12.5,
                       height:1.5,
                       color: Colors.white70,
@@ -97,6 +99,7 @@ class OnboardingWelcomePage extends StatelessWidget {
                     child: const Text(
                       'Next',
                       style: TextStyle(
+                        fontFamily: 'Inter',
                         fontSize: 15,
                         fontWeight: FontWeight.w600,
                       ),
@@ -115,6 +118,3 @@ class OnboardingWelcomePage extends StatelessWidget {
     );
   }
 }
-  
-
-                   
