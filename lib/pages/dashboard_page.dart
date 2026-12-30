@@ -79,6 +79,8 @@ class _DashboardPageState extends State<DashboardPage> {
         backgroundColor: _bgNavy,
         selectedItemColor: _accentBlue,
         unselectedItemColor: Colors.white54,
+        selectedLabelStyle: const TextStyle(fontFamily: 'Inter'),
+        unselectedLabelStyle: const TextStyle(fontFamily: 'Inter'),
         items: const [
           BottomNavigationBarItem(
             icon: Icon(Icons.home_outlined),
@@ -132,7 +134,12 @@ class _DashboardPageState extends State<DashboardPage> {
                   ),
                   onPressed: () {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('No new notifications')),
+                      const SnackBar(
+                        content: Text(
+                          'No new notifications',
+                          style: TextStyle(fontFamily: 'Inter'),
+                        ),
+                      ),
                     );
                   },
                 ),
@@ -143,6 +150,7 @@ class _DashboardPageState extends State<DashboardPage> {
           const Text(
             'GOOD AFTERNOON',
             style: TextStyle(
+              fontFamily: 'Inter',
               color: Colors.white54,
               fontSize: 11,
               letterSpacing: 1.2,
@@ -152,6 +160,7 @@ class _DashboardPageState extends State<DashboardPage> {
           const Text(
             'Namaste, Shraddha',
             style: TextStyle(
+              fontFamily: 'Inter',
               color: Colors.white,
               fontSize: 24,
               fontWeight: FontWeight.bold,
@@ -162,10 +171,16 @@ class _DashboardPageState extends State<DashboardPage> {
             children: [
               Expanded(
                 child: TextField(
-                  style: const TextStyle(color: Colors.white),
+                  style: const TextStyle(
+                    fontFamily: 'Inter',
+                    color: Colors.white,
+                  ),
                   decoration: InputDecoration(
                     hintText: 'Search parking in Kathmandu',
-                    hintStyle: const TextStyle(color: Colors.white54),
+                    hintStyle: const TextStyle(
+                      fontFamily: 'Inter',
+                      color: Colors.white54,
+                    ),
                     prefixIcon: const Icon(Icons.search, color: Colors.white54),
                     filled: true,
                     fillColor: _cardNavy,
@@ -209,6 +224,7 @@ class _DashboardPageState extends State<DashboardPage> {
                   selectedColor: _accentBlue,
                   backgroundColor: _cardNavy,
                   labelStyle: TextStyle(
+                    fontFamily: 'Inter',
                     color: isSelected ? _bgNavy : Colors.white70,
                     fontWeight: isSelected
                         ? FontWeight.w600
@@ -238,6 +254,7 @@ class _DashboardPageState extends State<DashboardPage> {
                 Text(
                   'Kathmandu Parking Banner',
                   style: TextStyle(
+                    fontFamily: 'Inter',
                     color: Colors.white70,
                     fontWeight: FontWeight.w500,
                   ),
@@ -252,6 +269,7 @@ class _DashboardPageState extends State<DashboardPage> {
               const Text(
                 'Parking near you',
                 style: TextStyle(
+                  fontFamily: 'Inter',
                   color: Colors.white,
                   fontSize: 18,
                   fontWeight: FontWeight.w600,
@@ -261,7 +279,10 @@ class _DashboardPageState extends State<DashboardPage> {
                 onPressed: () {},
                 child: const Text(
                   'See all',
-                  style: TextStyle(color: _accentBlue),
+                  style: TextStyle(
+                    fontFamily: 'Inter',
+                    color: _accentBlue,
+                  ),
                 ),
               ),
             ],
@@ -305,6 +326,7 @@ class _DashboardPageState extends State<DashboardPage> {
                 Text(
                   spot['name']!,
                   style: const TextStyle(
+                    fontFamily: 'Inter',
                     color: Colors.white,
                     fontSize: 15,
                     fontWeight: FontWeight.w600,
@@ -313,7 +335,11 @@ class _DashboardPageState extends State<DashboardPage> {
                 const SizedBox(height: 4),
                 Text(
                   spot['meta']!,
-                  style: const TextStyle(color: Colors.white54, fontSize: 12),
+                  style: const TextStyle(
+                    fontFamily: 'Inter',
+                    color: Colors.white54,
+                    fontSize: 12,
+                  ),
                 ),
                 const SizedBox(height: 6),
                 Row(
@@ -325,6 +351,7 @@ class _DashboardPageState extends State<DashboardPage> {
                           TextSpan(
                             text: spot['price']!,
                             style: const TextStyle(
+                              fontFamily: 'Inter',
                               color: _accentBlue,
                               fontWeight: FontWeight.bold,
                               fontSize: 14,
@@ -333,6 +360,7 @@ class _DashboardPageState extends State<DashboardPage> {
                           const TextSpan(
                             text: '/hr',
                             style: TextStyle(
+                              fontFamily: 'Inter',
                               color: Colors.white54,
                               fontSize: 12,
                             ),
@@ -354,6 +382,7 @@ class _DashboardPageState extends State<DashboardPage> {
                         Text(
                           spot['status']!,
                           style: const TextStyle(
+                            fontFamily: 'Inter',
                             color: _availableGreen,
                             fontSize: 12,
                           ),
@@ -399,6 +428,7 @@ class _PlaceholderTabPage extends StatelessWidget {
           Text(
             title,
             style: const TextStyle(
+              fontFamily: 'Inter',
               color: Colors.white,
               fontSize: 22,
               fontWeight: FontWeight.bold,
@@ -407,7 +437,11 @@ class _PlaceholderTabPage extends StatelessWidget {
           const SizedBox(height: 6),
           Text(
             message,
-            style: const TextStyle(color: Colors.white70, fontSize: 15),
+            style: const TextStyle(
+              fontFamily: 'Inter',
+              color: Colors.white70,
+              fontSize: 15,
+            ),
           ),
         ],
       ),
