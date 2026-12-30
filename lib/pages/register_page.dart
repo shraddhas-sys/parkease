@@ -26,11 +26,29 @@ class _RegisterPageState extends State<RegisterPage> {
     super.dispose();
   }
 
+  TextStyle _cleanStyle({
+    required double fontSize,
+    FontWeight fontWeight = FontWeight.normal,
+    Color? color,
+    double? height,
+    double? letterSpacing,
+  }) {
+    return TextStyle(
+      fontFamily: 'Inter',
+      fontSize: fontSize,
+      fontWeight: fontWeight,
+      color: color,
+      height: height,
+      letterSpacing: letterSpacing,
+      decoration: TextDecoration.none,
+      decorationColor: Colors.transparent,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
-    final baseTextStyle = DefaultTextStyle.of(context).style;
 
     return Scaffold(
       backgroundColor: theme.scaffoldBackgroundColor,
@@ -40,59 +58,48 @@ class _RegisterPageState extends State<RegisterPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Top right ParkEase brand logo
               Align(
                 alignment: Alignment.centerRight,
                 child: Image.asset(
                   'assets/images/logo.png',
                   width: 150,
                   fit: BoxFit.contain,
-                  errorBuilder: (_, __, ___) => Icon(
+                  errorBuilder: (_, _, _) => Icon(
                     Icons.local_parking,
                     color: colorScheme.primary,
                     size: 50,
                   ),
                 ),
               ),
-
               const SizedBox(height: 18),
-
-              // Header Section
               Text(
                 'GET STARTED',
-                style: baseTextStyle.copyWith(
-                  fontFamily: 'Inter',
+                style: _cleanStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.1,
                   color: colorScheme.primary,
                 ),
               ),
-
               const SizedBox(height: 6),
               Text(
                 'Create an account',
-                style: baseTextStyle.copyWith(
-                  fontFamily: 'Inter',
+                style: _cleanStyle(
                   fontSize: 30,
                   fontWeight: FontWeight.bold,
                   color: colorScheme.onSurface,
                   height: 1.15,
                 ),
               ),
-
               const SizedBox(height: 8),
               Text(
                 '"Join thousands of drivers parking smarter everyday."',
-                style: baseTextStyle.copyWith(
-                  fontFamily: 'Inter',
+                style: _cleanStyle(
                   fontSize: 13.5,
                   color: colorScheme.onSurfaceVariant,
                 ),
               ),
               const SizedBox(height: 22),
-
-              // Rounded form container
               Container(
                 width: double.infinity,
                 padding: const EdgeInsets.fromLTRB(20, 24, 20, 24),
@@ -114,7 +121,6 @@ class _RegisterPageState extends State<RegisterPage> {
                       keyboardType: TextInputType.name,
                     ),
                     const SizedBox(height: 16),
-
                     _fieldLabel(context, 'Email Address'),
                     const SizedBox(height: 8),
                     _pillField(
@@ -125,7 +131,6 @@ class _RegisterPageState extends State<RegisterPage> {
                       keyboardType: TextInputType.emailAddress,
                     ),
                     const SizedBox(height: 16),
-
                     _fieldLabel(context, 'Phone Number'),
                     const SizedBox(height: 8),
                     _pillField(
@@ -139,7 +144,6 @@ class _RegisterPageState extends State<RegisterPage> {
                           setState(() => _obscurePhone = !_obscurePhone),
                     ),
                     const SizedBox(height: 16),
-
                     _fieldLabel(context, 'Password'),
                     const SizedBox(height: 8),
                     _pillField(
@@ -155,8 +159,6 @@ class _RegisterPageState extends State<RegisterPage> {
                           setState(() => _obscurePass = !_obscurePass),
                     ),
                     const SizedBox(height: 18),
-
-                    // Terms and Privacy row
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
@@ -182,24 +184,37 @@ class _RegisterPageState extends State<RegisterPage> {
                         Expanded(
                           child: RichText(
                             text: TextSpan(
-                              style: baseTextStyle.copyWith(
-                                fontFamily: 'Inter',
+                              style: _cleanStyle(
                                 fontSize: 12.5,
                                 color: colorScheme.onSurfaceVariant,
                               ),
                               children: [
-                                const TextSpan(text: 'I agree to the '),
+                                TextSpan(
+                                  text: 'I agree to the ',
+                                  style: _cleanStyle(
+                                    fontSize: 12.5,
+                                    color: colorScheme.onSurfaceVariant,
+                                  ),
+                                ),
                                 TextSpan(
                                   text: 'Terms of Service',
-                                  style: TextStyle(
+                                  style: _cleanStyle(
+                                    fontSize: 12.5,
                                     color: colorScheme.primary,
                                     fontWeight: FontWeight.w600,
                                   ),
                                 ),
-                                const TextSpan(text: '& '),
+                                TextSpan(
+                                  text: ' & ',
+                                  style: _cleanStyle(
+                                    fontSize: 12.5,
+                                    color: colorScheme.onSurfaceVariant,
+                                  ),
+                                ),
                                 TextSpan(
                                   text: 'Privacy Policy',
-                                  style: TextStyle(
+                                  style: _cleanStyle(
+                                    fontSize: 12.5,
                                     color: colorScheme.primary,
                                     fontWeight: FontWeight.w600,
                                   ),
@@ -210,10 +225,7 @@ class _RegisterPageState extends State<RegisterPage> {
                         ),
                       ],
                     ),
-
                     const SizedBox(height: 22),
-
-                    // Create Account CTA button
                     SizedBox(
                       width: double.infinity,
                       height: 54,
@@ -235,41 +247,49 @@ class _RegisterPageState extends State<RegisterPage> {
                             borderRadius: BorderRadius.circular(28),
                           ),
                         ),
-                        child: const Row(
+                        child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Text(
                               'Create Account',
-                              style: TextStyle(
-                                fontFamily: 'Inter',
+                              style: _cleanStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.bold,
+                                color: colorScheme.onPrimary,
                               ),
                             ),
-                            SizedBox(width: 8),
-                            Icon(Icons.arrow_forward, size: 19),
+                            const SizedBox(width: 8),
+                            Icon(
+                              Icons.arrow_forward,
+                              size: 19,
+                              color: colorScheme.onPrimary,
+                            ),
                           ],
                         ),
                       ),
                     ),
                     const SizedBox(height: 18),
-
-                    // Already have an account? Log in
                     Center(
                       child: GestureDetector(
                         onTap: () => Navigator.pop(context),
                         child: RichText(
                           text: TextSpan(
-                            style: baseTextStyle.copyWith(
-                              fontFamily: 'Inter',
+                            style: _cleanStyle(
                               fontSize: 13,
                               color: colorScheme.onSurfaceVariant,
                             ),
                             children: [
-                              const TextSpan(text: 'Already have an account ? '),
+                              TextSpan(
+                                text: 'Already have an account ? ',
+                                style: _cleanStyle(
+                                  fontSize: 13,
+                                  color: colorScheme.onSurfaceVariant,
+                                ),
+                              ),
                               TextSpan(
                                 text: 'Log in',
-                                style: TextStyle(
+                                style: _cleanStyle(
+                                  fontSize: 13,
                                   color: colorScheme.primary,
                                   fontWeight: FontWeight.w700,
                                 ),
@@ -293,8 +313,7 @@ class _RegisterPageState extends State<RegisterPage> {
     final colorScheme = Theme.of(context).colorScheme;
     return Text(
       label,
-      style: TextStyle(
-        fontFamily: 'Inter',
+      style: _cleanStyle(
         fontSize: 13.5,
         fontWeight: FontWeight.w600,
         color: colorScheme.onSurface,
@@ -317,19 +336,14 @@ class _RegisterPageState extends State<RegisterPage> {
       controller: ctrl,
       obscureText: obscure,
       keyboardType: keyboardType,
-      style: TextStyle(
-        fontFamily: 'Inter',
-        color: colorScheme.onSurface,
-        fontSize: 14.5,
-      ),
+      style: _cleanStyle(fontSize: 14.5, color: colorScheme.onSurface),
       decoration: InputDecoration(
         filled: true,
         fillColor: colorScheme.surfaceContainerLowest,
         hintText: hint,
-        hintStyle: TextStyle(
-          fontFamily: 'Inter',
-          color: colorScheme.onSurfaceVariant,
+        hintStyle: _cleanStyle(
           fontSize: 14,
+          color: colorScheme.onSurfaceVariant,
         ),
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 20,
@@ -337,17 +351,11 @@ class _RegisterPageState extends State<RegisterPage> {
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(28),
-          borderSide: BorderSide(
-            color: colorScheme.primary,
-            width: 1.5,
-          ),
+          borderSide: BorderSide(color: colorScheme.primary, width: 1.5),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(28),
-          borderSide: BorderSide(
-            color: colorScheme.primary,
-            width: 2,
-          ),
+          borderSide: BorderSide(color: colorScheme.primary, width: 2),
         ),
         suffixIcon: Padding(
           padding: const EdgeInsets.only(right: 16),
