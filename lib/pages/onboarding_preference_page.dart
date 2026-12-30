@@ -53,6 +53,7 @@ class _OnboardingPreferencePageState extends State<OnboardingPreferencePage> {
               const Text(
                 'Parking Prefernces',
                 style: TextStyle(
+                  fontFamily: 'Inter',
                   fontSize: 13,
                   fontWeight: FontWeight.w500,
                   color: Color(0xFF38BDF8),
@@ -66,6 +67,7 @@ class _OnboardingPreferencePageState extends State<OnboardingPreferencePage> {
               const Text(
                 'What do you\nmost park often?',
                 style: TextStyle(
+                  fontFamily: 'Inter',
                   fontSize: 28,
                   fontWeight: FontWeight.bold,
                   height: 1.2,
@@ -124,6 +126,7 @@ class _OnboardingPreferencePageState extends State<OnboardingPreferencePage> {
                   child: const Text(
                     'Next',
                     style: TextStyle(
+                      fontFamily: 'Inter',
                       fontSize: 15,
                       fontWeight: FontWeight.w600,
                     ),
@@ -200,6 +203,7 @@ class _OnboardingPreferencePageState extends State<OnboardingPreferencePage> {
         child: Text(
           label,
           style: const TextStyle(
+            fontFamily: 'Inter',
             fontSize: 14,
             fontWeight: FontWeight.w500,
             height: 1.35,
