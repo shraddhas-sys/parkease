@@ -61,6 +61,7 @@ class _OnboardingGoalPageState extends State<OnboardingGoalPage> {
               const Text(
                 'What brings you here?',
                 style: TextStyle(
+                  fontFamily: 'Inter',
                   fontSize: 22,
                   fontWeight: FontWeight.bold,
                   color: Colors.white,
@@ -110,7 +111,11 @@ class _OnboardingGoalPageState extends State<OnboardingGoalPage> {
 
                   child: const Text (
                     'Get Started',
-                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
+                    style: TextStyle(
+                      fontFamily: 'Inter',
+                      fontSize: 15,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                 ),
               ),
@@ -131,6 +136,7 @@ class _OnboardingGoalPageState extends State<OnboardingGoalPage> {
           child: Text(
             num,
           style: TextStyle(
+            fontFamily: 'Inter',
             fontSize: 12.5,
             fontWeight: FontWeight.bold,
             color: active ? const Color(0xFF071A24) : Colors.white70,
@@ -139,7 +145,14 @@ class _OnboardingGoalPageState extends State<OnboardingGoalPage> {
           ),
 
           const SizedBox(height: 6),
-          Text(label, style: TextStyle(fontSize: 12, color:accent)),
+          Text(
+            label,
+            style: TextStyle(
+              fontFamily: 'Inter',
+              fontSize: 12,
+              color: accent,
+            ),
+          ),
       ],
     );
   }
@@ -186,6 +199,7 @@ class _OnboardingGoalPageState extends State<OnboardingGoalPage> {
                 child: Text(
                   title,
                   style: const TextStyle(
+                    fontFamily: 'Inter',
                     fontSize: 14.5,
                     fontWeight: FontWeight.w600,
                     color: Colors.white,
@@ -205,8 +219,3 @@ class _OnboardingGoalPageState extends State<OnboardingGoalPage> {
       );
   }
 }
-                   
-          
-       
-
-                   

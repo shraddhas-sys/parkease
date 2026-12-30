@@ -37,7 +37,10 @@ class _LoginPageState extends State<LoginPage> {
     if (email.isEmpty || pass.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('Please enter email and password.'),
+          content: Text(
+            'Please enter email and password.',
+            style: TextStyle(fontFamily: 'Inter'),
+          ),
           backgroundColor: Color(0xFF0B2D3E),
         ),
       );
@@ -122,6 +125,7 @@ class _LoginPageState extends State<LoginPage> {
                         const Text(
                           'Log in',
                           style: TextStyle(
+                            fontFamily: 'Inter',
                             fontSize: 30,
                             fontWeight: FontWeight.bold,
                             color: Colors.white,
@@ -132,6 +136,7 @@ class _LoginPageState extends State<LoginPage> {
                           child: const Text(
                             'Sign Up',
                             style: TextStyle(
+                              fontFamily: 'Inter',
                               fontSize: 14,
                               fontWeight: FontWeight.w600,
                               color: Color(0xFF38BDF8),
@@ -169,6 +174,7 @@ class _LoginPageState extends State<LoginPage> {
                         child: const Text(
                           'Forgot Password ? ',
                           style: TextStyle(
+                            fontFamily: 'Inter',
                             fontSize: 13,
                             fontWeight: FontWeight.w500,
                             color: Color(0xFF38BDF8),
@@ -196,6 +202,7 @@ class _LoginPageState extends State<LoginPage> {
                         child: const Text(
                           'Log In',
                           style: TextStyle(
+                            fontFamily: 'Inter',
                             fontSize: 16,
                             fontWeight: FontWeight.bold,
                           ),
@@ -224,12 +231,20 @@ class _LoginPageState extends State<LoginPage> {
       controller: ctrl,
       obscureText: obscure,
       keyboardType: type,
-      style: const TextStyle(color: Colors.white, fontSize: 14.5),
+      style: const TextStyle(
+        fontFamily: 'Inter',
+        color: Colors.white,
+        fontSize: 14.5,
+      ),
       decoration: InputDecoration(
         filled: true,
         fillColor: const Color(0xFF1F2F37),
         hintText: hint,
-        hintStyle: const TextStyle(color: Colors.white54, fontSize: 14),
+        hintStyle: const TextStyle(
+          fontFamily: 'Inter',
+          color: Colors.white54,
+          fontSize: 14,
+        ),
         contentPadding:
             const EdgeInsets.symmetric(horizontal: 22, vertical: 17),
         enabledBorder: OutlineInputBorder(
